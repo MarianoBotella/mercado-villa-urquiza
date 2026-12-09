@@ -576,6 +576,20 @@ body.quieto *{transition:none!important;animation:none!important}
   #cierre .play:hover{background:rgba(16,17,20,.62);transform:scale(1.06)}
   #cierre .play i{position:absolute;left:54%;top:50%;width:0;height:0;margin:-2.3vh 0 0 -1.7vh;border-style:solid;border-width:2.3vh 0 2.3vh 3.9vh;border-color:transparent transparent transparent rgba(236,234,229,.95)}
   #cierre .peli.anda .play{opacity:0;pointer-events:none}
+  /* boton Reflexion: debajo del video, a la derecha, con el mismo corrimiento que el cuadro; abre el texto en una hoja encima de la pagina (como la lupa) */
+  #cierre .lugar-refl{position:absolute;left:0;top:calc(100% + 1.7vh);width:100%;margin-left:clamp(-14vh,calc((100vh*16/9 - 100vw)/2),14vh);text-align:right}
+  #cierre .refl{font:inherit;font-weight:500;font-size:1.3vh;line-height:1.4;letter-spacing:.44em;text-transform:uppercase;color:var(--tinta);padding:1.25vh 2.2vh 1.25vh 2.77vh;border-radius:99vh;border:1px solid rgba(236,234,229,.85);background:rgba(16,17,20,.42);cursor:pointer;transition:background .3s ease,transform .3s ease;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  #cierre .refl:hover{background:rgba(16,17,20,.62);transform:scale(1.06)}
+  /* la hoja de la reflexion (el script de abajo la saca de la tira y la cuelga del body) */
+  #reflexion{position:fixed;inset:0;z-index:20;background:rgba(18,19,22,.97);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;outline:none}
+  #reflexion.abierta{display:block}
+  #reflexion:before{content:"";position:fixed;left:0;right:0;top:0;height:9vh;background:linear-gradient(rgba(18,19,22,1) 50%,rgba(18,19,22,0));pointer-events:none}
+  #reflexion .cerrar{position:fixed;left:3.4vh;top:2.2vh;font-size:max(1.1vh,10px);letter-spacing:.3em;text-transform:uppercase;color:var(--tinta);cursor:pointer;padding:.8vh 0}
+  #reflexion .hoja{width:min(76vh,86vw);margin:0 auto;padding:14vh 0 16vh}
+  #reflexion h2{font-size:max(3.6vh,22px)}
+  #reflexion .hilo{margin:3.2vh 0 3.8vh}
+  #reflexion p{max-width:none;font-size:max(1.9vh,15px);line-height:1.75;color:rgba(236,234,229,.86)}
+  #reflexion p+p{margin-top:1.15em}
   </style>
   <div class="el atras" style="--x:101;--y:38.1;--w:112" data-prof="0.5"><div class="in marca"><img src="img/cierre_fantasma.png" alt=""></div></div>
   <div class="el" style="--x:16;--y:21;--w:38"><div class="in sube"><div class="rot">16 &nbsp;·&nbsp; Cierre</div></div></div>
@@ -586,7 +600,41 @@ body.quieto *{transition:none!important;animation:none!important}
     <div class="rot claro tit">Video</div>
     <video src="video/pelicula_v2_tres_cintas_sin_placas.mp4" poster="img/cierre_cuadro.jpg" controls preload="metadata" playsinline onpointerdown="event.stopPropagation()" onplay="this.parentNode.classList.add('anda')" onpause="this.parentNode.classList.remove('anda')" onended="this.parentNode.classList.remove('anda')"></video>
     <button class="play" type="button" aria-label="Reproducir el video" onpointerdown="event.stopPropagation()" onclick="var v=this.parentNode.querySelector('video');v.play();v.focus()"><i></i></button>
+    <div class="lugar-refl"><button class="refl" type="button" onpointerdown="event.stopPropagation()" onclick="REFL.abrir()">Reflexión</button></div>
   </div></div>
+  <div id="reflexion" tabindex="-1" role="dialog" aria-label="Reflexión">
+    <div class="cerrar">×&nbsp; cerrar</div>
+    <div class="hoja">
+      <h2>Reflexión</h2>
+      <div class="hilo"></div>
+      <p>Este cuatrimestre decidí hacer todo solo. No soy una persona que tenga miedo al futuro o lo que pueda pasar, así que me lancé.</p>
+      <p>La razón que me impulsó a separarme de todos es una búsqueda personal: ¿qué me gusta? ¿Lo puedo llevar a cabo? ¿Qué tanto conocimiento tengo de lo que me gusta? ¿En realidad sé lo que me gusta? Necesitaba encontrar una guía o rumbo personal, una marca propia o un arranque de identidad. Pretencioso sería creer que en 4 meses puedo construir una identidad completa, pero en algún momento hay que arrancar, porque el tiempo pasa; arranques o no, el tiempo pasa.</p>
+      <p>Me encontré con todos los problemas de frente y los fui resolviendo uno a uno: constructivos, representativos, estéticos y académicos. Y hoy estoy contento con lo que entrego. Está lejos de ser perfecto y probablemente tenga algunas inconsistencias, pero es propio. Es mío y de nadie más; lo comprendo y lo quiero.</p>
+      <p>Hasta la maqueta es un chino: ni siquiera sabía cómo iba a hacerla cuando arranqué el proyecto, porque en el fondo entendía que, si algo tan mundano como un cacho de madera me frena una introspección propia, no estaba hecho para esto. La mayoría de problemas los solucioné en la marcha y con soluciones bajo presión, sabiendo que, si no lo soluciono, no paso el curso. Hay algo de esa adrenalina que es adictiva y, cuando me sobrepongo, me agranda.</p>
+      <p>Tuve que desarrollar mucha sensibilidad a lo expresivo, que antes no la tenía tanto. Hubo mucha influencia de Alejandro en esto. Él sabe representar muy bien y me hizo entender muchas cosas de ese palo que las necesitaba: desde la idea de esbeltez de los apoyos hasta comprender que los elementos no tienen que luchar por el protagonismo, sino que tienen que entender su rol en el proyecto y trabajar en búsqueda de un todo más allá de ellos.</p>
+      <p>Tengo la sensación de que Hernán, en algún momento de la cursada, me soltó. No de mala manera, sino que dejó que desarrolle una idea que él no veía muy posible. Su incredulidad me hizo pensar en más soluciones constructivas para volver más viable el proyecto en ese aspecto. Valoré mucho eso, en vez de cortarme y llevarme hacia otro camino más cerca del resto. Es muy importante tener profesores que dejen explorar el lado personal en los proyectos, sabiendo que en la profesión nada se hace solo.</p>
+      <p>Cuando estaba trabajando en la planta, había algunos detalles importantes que no estaba tomando en cuenta. Caleb los apuntó y me hizo pensar en algunas disposiciones más amigables con mi concepto y que ayuden a que el proyecto se encuentre fundido bajo un concepto. Con eso diseñé el parque, tomando medidas y ángulos del mercado. Agradezco eso.</p>
+      <p>Si tengo algo para apuntar, es lo siguiente: en el M3 tuve un 7, lo cual no entendí. Creo haber tomado todos los consejos y sugerencias positivas para mi proyecto y desarrollarlas correctamente. Cuando pasaron mi trabajo por la pantalla en el M3, no me dieron casi correcciones; entonces me confunde el 7. No me molesta si tuve correcciones que no hice y me conformé con lo que había, pero no es el caso; entonces yo me fui con la idea de que estaba para un 9, 10. No lo sé, a lo mejor mi proyecto no es un 10 y lo entiendo, pero me gustaría saber de dónde sale esa nota o cuál es el método de corrección, porque hoy estoy confundido. Algunas veces las notas están cegadas por el gusto de los profesores; no creo que ese sea el caso acá, igualmente.</p>
+      <p>Hernán me hace acordar a un profesor de mi colegio; casualmente, los considero los mejores que tuve. Aun así, siento que debería ser más firme en algunas decisiones y no dejarse amedrentar. Tiene opiniones muy interesantes y acertadas como para no escucharlo.</p>
+      <p>Y, por último, las entregas las deberían definir los profesores. Lo que el profesor pida es lo que se entrega; no creo que se deba consentir a los alumnos dándoles el poder de decidir qué se entrega, porque no es nuestro lugar.</p>
+      <p>Me voy con muy buena imagen personal de los tres. No me gustaría perder el contacto de ninguno y estoy seguro que en mi futuro los voy a volver a buscar. Gracias.</p>
+    </div>
+  </div>
+  <script>
+  /* la hoja va fuera de la tira: la tira se mueve con transform y un position:fixed adentro se iria con ella. Se cierra con "cerrar", con Esc o tocando el margen oscuro */
+  var REFL=(function(){
+    var caja=document.getElementById('reflexion'), o={ab:false}, pd=false;
+    document.body.appendChild(caja);
+    o.abrir=function(){ o.ab=true; caja.classList.add('abierta'); caja.scrollTop=0; caja.focus(); };
+    o.cerrar=function(){ o.ab=false; caja.classList.remove('abierta'); };
+    caja.addEventListener('pointerdown',function(e){ e.stopPropagation(); pd=(e.target===caja); });
+    caja.addEventListener('click',function(e){ if(e.target.closest('.cerrar')||(pd&&e.target===caja)) o.cerrar(); });
+    caja.addEventListener('wheel',function(e){ e.stopPropagation(); },{passive:true});
+    window.addEventListener('keydown',function(e){ if(!o.ab) return; e.stopPropagation(); if(e.key==='Escape'){ e.preventDefault(); o.cerrar(); } },true);
+    if(new URLSearchParams(location.search).has('reflexion')) o.abrir();
+    return o;
+  })();
+  </script>
 </section>
 
 </main>
